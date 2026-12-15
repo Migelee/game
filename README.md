@@ -229,7 +229,7 @@ Pastaj në Xcode: zgjidh ekipin te *Signing & Capabilities* →
 ### Lista përfundimtare para publikimit
 
 - [ ] `npm run audit:release` pa bllokues (v1: reklamat/blerjet OFF, s'ka çelësa për t'u plotësuar).
-- [ ] Konfirmo **bundle ID** (`com.fjaleshqip.game` është i përkohshëm) dhe
+- [x] **Bundle ID:** `com.migelebishka.fjaleshqip` (përfundimtar). Kontrollo
       emrin e aplikacionit te App Store Connect (disponueshmëria kontrollohet
       vetëm atje). Ndryshimi: `capacitor.config.json` + `config.js`.
 - [ ] Aktivizo GitHub Pages (Settings → Pages → Source: GitHub Actions) që

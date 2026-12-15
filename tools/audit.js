@@ -42,7 +42,7 @@ else add("ok", `versioni i njëjtë (${C.version})`);
 const cap = JSON.parse(read("capacitor.config.json"));
 if (cap.appId === C.bundleId) add("ok", `bundle ID i njëjtë në capacitor.config.json dhe config.js (${C.bundleId})`);
 else add("block", `bundle ID ndryshon: capacitor.config.json=${cap.appId}, config.js=${C.bundleId}`);
-add("warn", `bundle ID "${C.bundleId}" është i përkohshëm — konfirmoje para se ta krijosh te App Store Connect (s'ndryshohet më vonë)`);
+add("ok", `bundle ID përfundimtar: ${C.bundleId} (përdore njësoj te App Store Connect)`);
 add("warn", `emri "${cap.appName}": disponueshmëria te App Store kontrollohet vetëm te App Store Connect`);
 const sb = cap.plugins && cap.plugins.SystemBars;
 if (sb && sb.insetsHandling === "css" && sb.style === "DARK") add("ok", "SystemBars: insetsHandling=css, style=DARK");

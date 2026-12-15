@@ -23,7 +23,7 @@ It runs level validation, unit/tooling tests, the browser suite, `tools/audit.js
 
 ## Release identity (decide once, early)
 
-- **Bundle ID** is `com.fjaleshqip.game` — *provisional*. It is permanent once the app exists in App Store Connect / Play Console, and must match in `capacitor.config.json` and `www/js/config.js` (a test enforces it). Confirm before creating the app records.
+- **Bundle ID** is `com.migelebishka.fjaleshqip` — *final, chosen by the owner*. It is permanent once the app exists in App Store Connect / Play Console, and must match in `capacitor.config.json` and `www/js/config.js` (a test enforces it). Confirm before creating the app records.
 - **App name:** availability can only be checked in App Store Connect / Play Console. Display name "Fjalë Shqip"; fallback "Fjalëkryq Shqip" (change `capacitor.config.json` `appName`, then regenerate native projects and re-sync). The on-device name and the store name may differ.
 - **Version:** `package.json` and `config.js` must agree (currently `1.0.0`; test enforces). iOS `MARKETING_VERSION`/build number and Android `versionName`/`versionCode` live in the generated projects — bump them there for each upload (Android `versionCode` and iOS build number must strictly increase).
 

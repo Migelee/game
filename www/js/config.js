@@ -19,7 +19,7 @@ const APP_CONFIG = {
   // kontaktin te www/privacy.html.
   supportEmail: "migelebishka05@icloud.com",
 
-  bundleId: "com.fjaleshqip.game", // duhet të përputhet me capacitor.config.json
+  bundleId: "com.migelebishka.fjaleshqip", // duhet të përputhet me capacitor.config.json
   version: "1.0.0",
 
   // VERSIONI 1 del dhe PA reklama dhe PA blerje; ato vijnë në një përditësim.
