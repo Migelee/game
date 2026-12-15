@@ -24,7 +24,12 @@ const svg = fs.readFileSync(path.join(ROOT, "www/icons/icon.svg"), "utf8");
 const fontUrl = (w) =>
   "data:font/woff2;base64," + fs.readFileSync(path.join(ROOT, `www/fonts/nunito-latin-${w}-normal.woff2`)).toString("base64");
 
-// ikona e dyqanit: katrore e plotë, e errët poshtë — pa cepa transparentë
+// ikona e dyqanit: katrore e plotë — pa cepa transparentë.
+// Nëse ekziston assets/icon-source.png (ikona e pikturuar, e gjeneruar me Higgsfield),
+// ajo është burimi; përndryshe përdoret icon.svg.
+const ICON_SRC = path.join(ASSETS, "icon-source.png");
+const hasIconSrc = fs.existsSync(ICON_SRC);
+const iconData = hasIconSrc ? "data:image/png;base64," + fs.readFileSync(ICON_SRC).toString("base64") : null;
 const squareSvg = svg.replace(/rx="\d+"/, 'rx="0"');
 
 function executablePath() {
@@ -42,7 +47,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .logo svg{width:100%;height:100%;display:block}
 h1{margin:0;font-size:230px;font-weight:900;letter-spacing:4px;text-shadow:0 8px 0 rgba(0,0,0,.35)}
 h1 span{color:#e8b64c}
-</style></head><body><div class="logo">${svg}</div><h1>Fjalë <span>Shqip</span></h1></body></html>`;
+</style></head><body><div class="logo">${iconData ? `<img src="${iconData}" style="width:100%;height:100%;display:block">` : svg}</div><h1>Fjalë <span>Shqip</span></h1></body></html>`;
 
 async function main() {
   fs.mkdirSync(ASSETS, { recursive: true });
@@ -56,7 +61,9 @@ async function main() {
       await page.close();
       console.log("  " + path.relative(ROOT, file));
     };
-    const iconHtml = (size) => `<!doctype html><body style="margin:0;width:${size}px;height:${size}px;background:#6d0b14">${squareSvg.replace("<svg", `<svg width="${size}" height="${size}"`)}</body>`;
+    const iconHtml = (size) => `<!doctype html><body style="margin:0;width:${size}px;height:${size}px;background:#6d0b14">${
+      iconData ? `<img src="${iconData}" width="${size}" height="${size}" style="display:block">`
+               : squareSvg.replace("<svg", `<svg width="${size}" height="${size}"`)}</body>`;
 
     await shot(iconHtml(1024), 1024, 1024, path.join(ASSETS, "icon.png"));
     await shot(splashHtml(false), 2732, 2732, path.join(ASSETS, "splash.png"));
