@@ -100,10 +100,44 @@
   const $ = (id) => document.getElementById(id);
   const screens = { home: $("screen-home"), packs: $("screen-packs"), game: $("screen-game") };
 
+  /* ---------- Skenat: ilustrimet e vendeve (www/images/scenes) ----------
+   * Paketat e historisë kanë qytetin e vet; paketat e gjeneruara marrin
+   * skenën që i përshtatet llojit të vendit (mal, bregdet, liqen, antik…). */
+  const SCENE_BY_PLACE = {
+    Butrinti: "butrinti", Shkodra: "shkodra", Kruja: "kruja", Saranda: "saranda", Tropoja: "tropoja",
+    Berati: "berati", "Durrësi": "durresi", Vlora: "vlora", "Korça": "korca", Gjirokastra: "gjirokastra", Tirana: "tirana",
+    // male dhe lugina
+    Valbona: "tropoja", Thethi: "home", Dajti: "tirana", Tomorri: "berati", Peshkopia: "home", "Kukësi": "tropoja",
+    Puka: "home", Mirdita: "kruja", Shala: "tropoja", Komani: "home", Fierza: "tropoja", Vermoshi: "home",
+    "Lëpusha": "tropoja", Razma: "home", "Bogë": "tropoja", Jezerca: "home", Langarica: "gjirokastra", Gjipeja: "saranda",
+    // bregdet dhe laguna
+    Llogaraja: "vlora", Karavastaja: "durresi", Divjaka: "vlora", Ksamili: "saranda", "Dhërmiu": "saranda",
+    Himara: "saranda", Borshi: "vlora", "Zvërneci": "vlora", Narta: "vlora", Kavaja: "durresi", Lezha: "durresi",
+    // liqene dhe lumenj
+    Prespa: "shkodra", Pogradeci: "shkodra", Lin: "shkodra", Shirgji: "shkodra", Ulza: "shkodra", Bovilla: "tirana",
+    Osumi: "berati", Vjosa: "gjirokastra",
+    // qytete antike
+    Apolonia: "butrinti", Bylisi: "butrinti", Amantia: "butrinti", Antigonea: "butrinti",
+    // qytete dhe fshatra
+    "Përmeti": "gjirokastra", Tepelena: "gjirokastra", "Këlcyra": "gjirokastra", Erseka: "korca", Voskopoja: "korca",
+    Dardha: "korca", Kurbini: "kruja", Lushnja: "berati", Fieri: "berati", "Rrësheni": "kruja", "Pëllumbasi": "tirana",
+  };
+  function sceneFor(pack) {
+    return SCENE_BY_PLACE[pack.name] || SCENE_BY_PLACE[pack.name.replace(/ [IVX]+$/, "")] || "home";
+  }
+  function setScene(key) {
+    const el = $("scene");
+    if (!el || el.dataset.key === key) return;
+    el.dataset.key = key;
+    el.style.backgroundImage = `url("images/scenes/${key}.webp")`;
+  }
+
   function showScreen(name) {
     Object.values(screens).forEach((s) => s.classList.remove("active"));
     screens[name].classList.add("active");
     if (name === "home") refreshHome();
+    if (name === "home" || name === "packs") setScene("home");
+    else if (name === "game" && current) setScene(sceneFor(current.level.pack));
     // banner-i shfaqet VETËM në hartën e qyteteve, kurrë gjatë lojës
     if (name === "packs" && FEATURES.ads && !store.premium) {
       AdManager.showBanner();
@@ -120,7 +154,7 @@
     const lv = LEVELS[idx];
     $("btn-play").textContent = store.completed > 0 ? "VAZHDO" : "LUAJ";
     $("home-progress").textContent =
-      store.completed > 0 ? `Niveli ${idx + 1} · ${lv.pack.emoji} ${lv.pack.name}` : "";
+      store.completed > 0 ? `Niveli ${idx + 1} · ${lv.pack.name}` : "";
   }
 
   // Në telefon: Haptics native (navigator.vibrate nuk ekziston në iOS).
@@ -426,12 +460,13 @@
       }
 
       card.innerHTML =
+        `<div class="pack-cover" style="background-image:url('images/scenes/${sceneFor(pack)}-card.webp')">` +
         `<div class="pack-head">` +
         `<span class="pack-emoji">${pack.emoji}</span>` +
         `<span class="pack-name">${pack.name}</span>` +
         `<span class="pack-count">${done}/${pack.levels.length}</span>` +
         `<span class="pack-sub">${pack.subtitle}</span>` +
-        `</div>` +
+        `</div></div>` +
         `<div class="pack-progress"><b style="width:${(done / pack.levels.length) * 100}%"></b></div>`;
 
       const grid = document.createElement("div");
@@ -493,7 +528,7 @@
       : null;
     setStreak(0);
 
-    $("level-city").textContent = level.pack.emoji + " " + level.pack.name;
+    $("level-city").textContent = level.pack.name;
     screens.game.style.setProperty("--accent", level.pack.color);
 
     // udhëzuesi vetëm në nivelin e parë të lojës

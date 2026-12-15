@@ -1,0 +1,412 @@
+/* =========================================================================
+ * Fjalë Shqip — tema "Udhëtim nëpër Shqipëri"
+ *
+ * Shtresë mbi style.css (ngarkohet pas tij): nuk ndryshon asnjë ID apo
+ * sjellje — vetëm pamjen. Parimet:
+ *  1. Vendi është protagonisti: ilustrimi i qytetit (#scene) mbush ekranin;
+ *     ndërfaqja rri mbi të si xham i ngrirë (glass), kurrë si ngjyrë e plotë.
+ *  2. Pllakat e fjalëve janë "letër": të bardha, të ngrohta, me hije poshtë.
+ *  3. Dy ngjyra theksi: e kuqja shqiptare (veprime, përzgjedhje) dhe ari
+ *     (shpërblime). Asgjë tjetër s'konkurron me to.
+ *  4. Dritaret janë karta të bardha me tekst të errët — lexim i lehtë.
+ * ========================================================================= */
+
+:root {
+  --t-ink: #221b1f;
+  --t-ink-2: #6b6166;
+  --t-paper: #fffdf8;
+  --t-paper-2: #f4eee5;
+  --t-paper-edge: #ddd2c2;
+  --t-red: #dc2a31;
+  --t-red-hi: #f0454b;
+  --t-red-lo: #a8141b;
+  --t-gold: #f4b72e;
+  --t-gold-hi: #ffe08a;
+  --t-gold-lo: #b97a07;
+  --t-green: #2f9e60;
+  --t-glass: rgba(255, 255, 255, 0.16);
+  --t-glass-strong: rgba(255, 255, 255, 0.28);
+  --t-glass-line: rgba(255, 255, 255, 0.42);
+  --t-shade: rgba(22, 12, 16, 0.52);
+  --t-blur: blur(14px) saturate(1.2);
+  --t-r-lg: 26px;
+  --t-r-md: 18px;
+  /* ngjyrat e vjetra të përdorura nga style.css, të rihartëzuara */
+  --gold: var(--t-gold);
+  --gold-light: var(--t-gold-hi);
+  --paper: var(--t-paper);
+}
+
+body { background: #2a1a1e; color: #fff; }
+.ic { width: 22px; height: 22px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Skena ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #2a1a1e center / cover no-repeat;
+  transition: background-image 0.45s ease;
+}
+/* errësim i butë lart (titujt) dhe poshtë (rrota), qendra mbetet e gjallë */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(24, 12, 16, 0.62) 0%,
+      rgba(24, 12, 16, 0.16) 16%,
+      rgba(24, 12, 16, 0.06) 40%,
+      rgba(24, 12, 16, 0.42) 64%,
+      rgba(24, 12, 16, 0.82) 100%);
+}
+.stars, .mountains { display: none !important; }
+.screen { background: transparent !important; }
+.screen.active { animation: t-screen-in 0.35s ease; }
+@keyframes t-screen-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Logo: pllaka fjale + shirit i kuq ---------- */
+.logo { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.logo-tiles { display: flex; gap: 6px; }
+.logo-tiles span {
+  width: 52px; height: 58px;
+  display: grid; place-items: center;
+  background: var(--t-paper);
+  color: var(--t-ink);
+  border-radius: 12px;
+  font-size: 34px; font-weight: 900;
+  box-shadow: 0 5px 0 var(--t-paper-edge), 0 12px 24px rgba(0, 0, 0, 0.35);
+  animation: t-tile-drop 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+}
+.logo-tiles span:nth-child(2) { animation-delay: 0.06s; transform: rotate(-3deg); }
+.logo-tiles span:nth-child(3) { animation-delay: 0.12s; }
+.logo-tiles span:nth-child(4) { animation-delay: 0.18s; transform: rotate(2deg); }
+.logo-tiles span:nth-child(5) { animation-delay: 0.24s; }
+@keyframes t-tile-drop { from { opacity: 0; transform: translateY(-24px) scale(0.8); } }
+.logo-ribbon {
+  margin-top: -6px;
+  padding: 6px 26px 7px;
+  background: linear-gradient(180deg, var(--t-red-hi), var(--t-red) 55%, var(--t-red-lo));
+  color: #fff;
+  font-size: 22px; font-weight: 900; letter-spacing: 8px;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #7d0e13, 0 10px 22px rgba(0, 0, 0, 0.35);
+  transform: rotate(-2deg);
+  position: relative; z-index: 1;
+}
+
+/* ---------- Ekrani i nisjes ---------- */
+.splash {
+  background: #2a1a1e url("../images/scenes/home.webp") center / cover no-repeat;
+}
+.splash::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(24,12,16,.25), rgba(24,12,16,.55) 70%, rgba(24,12,16,.8));
+}
+.splash > * { position: relative; }
+.splash-bar { background: rgba(255,255,255,.25); }
+.splash-bar b { background: linear-gradient(90deg, var(--t-gold), var(--t-gold-hi)); }
+
+/* ---------- Ekrani kryesor ---------- */
+#screen-home .home-inner {
+  flex: 1;
+  margin: 0;
+  width: 100%;
+  justify-content: space-between;
+  padding: calc(var(--sat) + 74px) 24px calc(var(--sab) + 34px);
+  gap: 0;
+}
+.home-brand { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.home-brand .tagline {
+  margin: 4px 0 0;
+  padding: 7px 16px;
+  font-size: 14px; font-weight: 800; letter-spacing: 0.3px;
+  color: #fff; opacity: 1;
+  background: var(--t-shade);
+  -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur);
+  border-radius: 999px;
+}
+.home-actions { width: 100%; max-width: 330px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.home-actions .btn { width: 100%; }
+.home-progress {
+  text-align: center; color: #fff; opacity: 0.92;
+  font-size: 13px; font-weight: 800;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.home-progress:empty { display: none; }
+.home-gear { top: calc(var(--sat) + 14px); right: 16px; }
+
+/* ---------- Butonat ---------- */
+.btn {
+  border-radius: var(--t-r-md);
+  font-weight: 900;
+  letter-spacing: 1px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-primary {
+  padding: 18px 40px;
+  font-size: 21px;
+  background: linear-gradient(180deg, var(--t-red-hi), var(--t-red) 55%, var(--t-red-lo));
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 0 #7d0e13, 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 #7d0e13, 0 8px 18px rgba(0, 0, 0, 0.3); }
+.btn-ghost {
+  padding: 13px 26px;
+  font-size: 16px;
+  color: #fff;
+  background: var(--t-glass);
+  border: 1.5px solid var(--t-glass-line);
+  -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur);
+}
+
+/* ---------- Shiriti i sipërm ---------- */
+.topbar { padding: 10px 14px 6px; gap: 8px; }
+.topbar h2 { color: #fff; font-size: 22px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.icon-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  background: var(--t-glass);
+  border: 1px solid var(--t-glass-line);
+  -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur);
+  font-size: 0;
+}
+.icon-btn.small { width: 40px; height: 40px; }
+.icon-btn .ic { width: 22px; height: 22px; }
+.coin-chip, .jar-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px 5px 5px;
+  font-size: 15px; font-weight: 900;
+  color: #fff;
+  background: var(--t-shade);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur);
+  border-radius: 999px;
+}
+.coin-chip .ic, .jar-chip .ic { width: 24px; height: 24px; }
+.jar-chip { gap: 0; }
+.jar-chip .ic { color: var(--t-gold); padding: 2px; margin-right: 5px; }
+.coin-chip .plus { color: var(--t-gold-hi); }
+.level-label { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65); }
+.level-city {
+  color: var(--t-gold-hi) !important;
+  font-size: 11px; font-weight: 900; letter-spacing: 2.4px;
+}
+.level-num { color: #fff; font-size: 16px; font-weight: 900; }
+.level-progress { height: 5px; margin: 2px 20px 0; background: rgba(255,255,255,.22); border-radius: 3px; }
+.level-progress b { background: linear-gradient(90deg, var(--t-gold), var(--t-gold-hi)); }
+
+/* ---------- Rrjeta e fjalëkryqit ---------- */
+.cell {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  border-radius: 24%;
+}
+.cell.blank { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cell.revealed {
+  background: var(--t-paper);
+  color: var(--t-ink);
+  border-color: #fff;
+  box-shadow: 0 3px 0 var(--t-paper-edge), 0 7px 14px rgba(0, 0, 0, 0.28);
+}
+.cell.golden {
+  background: linear-gradient(180deg, var(--t-gold-hi), var(--t-gold));
+  color: #5a3a00;
+  border-color: #fff0c2;
+  box-shadow: 0 3px 0 var(--t-gold-lo), 0 7px 16px rgba(244, 183, 46, 0.45);
+}
+.cell.pickable { border-color: var(--t-gold-hi); }
+
+/* ---------- Fjala aktuale ---------- */
+.current-word .cw-letter {
+  background: linear-gradient(180deg, var(--t-red-hi), var(--t-red));
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--t-red-lo), 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Rrota ---------- */
+.wheel {
+  background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.30), rgba(255,255,255,.14) 70%);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 10px rgba(255, 255, 255, 0.07);
+}
+.wheel.wrong { border-color: #ff8a8e; box-shadow: 0 0 0 4px rgba(220, 42, 49, 0.45), 0 16px 40px rgba(0,0,0,.35); }
+.wheel-letter {
+  background: var(--t-paper);
+  color: var(--t-ink);
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--t-paper-edge), 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+.wheel-letter.selected {
+  background: linear-gradient(180deg, var(--t-red-hi), var(--t-red));
+  color: #fff;
+  box-shadow: 0 4px 0 var(--t-red-lo), 0 0 0 4px rgba(255, 255, 255, 0.55), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.wheel-letter .ripple { border-color: rgba(255, 255, 255, 0.9); }
+/* vijat e lidhjes (vizatohen nga JS; CSS ka përparësi mbi atributet) */
+.wheel-lines polyline:first-child { stroke: rgba(255, 255, 255, 0.7); }
+.wheel-lines polyline:last-child { stroke: var(--t-red); }
+.wc-btn { display: grid; place-items: center; }
+.wc-btn .ic { width: 22px; height: 22px; }
+.wc-btn.ok { background: linear-gradient(180deg, #3fbf76, var(--t-green)); color: #fff; }
+.wc-btn.no { background: var(--t-paper); color: var(--t-ink); }
+
+/* ---------- Mjetet ---------- */
+.tool-btn {
+  display: grid; place-items: center;
+  background: var(--t-paper);
+  color: var(--t-ink);
+  border: 0;
+  box-shadow: 0 4px 0 var(--t-paper-edge), 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+.tool-btn .ic { width: 24px; height: 24px; }
+#btn-hint .ic { color: #e0a100; }
+#btn-target .ic { color: var(--t-red); }
+#btn-bomb .ic { color: #7a4fd0; }
+#btn-shuffle .ic { color: #2f7fd1; }
+.tool-btn .cost {
+  background: linear-gradient(180deg, var(--t-gold-hi), var(--t-gold));
+  color: #5a3a00;
+  box-shadow: 0 1px 0 var(--t-gold-lo);
+}
+.tool-btn.cant { opacity: 0.55; filter: grayscale(0.6); }
+.tool-btn.armed { box-shadow: 0 0 0 4px var(--t-gold-hi), 0 8px 18px rgba(0, 0, 0, 0.3); }
+
+/* ---------- Njoftimet (lart, jo mbi rrjetë) ---------- */
+/* mbi rrotë, aty ku shfaqet fjala aktuale (të dyja s'shfaqen njëkohësisht) — kurrë mbi rrjetë */
+.toast {
+  top: auto;
+  bottom: calc(var(--sab) + min(60vw, 248px) + 34px);
+  transform: translate(-50%, 8px);
+  max-width: min(88vw, 380px);
+  padding: 10px 18px;
+  font-size: 14px; font-weight: 800; line-height: 1.35;
+  color: #fff;
+  background: rgba(22, 12, 16, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.toast.show { transform: translate(-50%, 0); }
+.tutorial {
+  width: max-content; max-width: 90%;
+  margin: 0 auto 8px;
+  padding: 7px 16px;
+  color: #fff;
+  background: var(--t-shade);
+  -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur);
+  border-radius: 999px;
+  font-weight: 800; font-size: 13px;
+}
+.praise { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55)); }
+.win-banner { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.6)); }
+
+/* ---------- Harta e qyteteve ---------- */
+.packs-list { gap: 16px; padding: 8px 16px 40px; }
+.pack-card {
+  flex-shrink: 0; /* overflow:hidden përndryshe i lejon kartat të tkurren në 0 në listën flex */
+  padding: 0;
+  overflow: hidden;
+  background: rgba(255, 253, 248, 0.96);
+  border: 0;
+  border-radius: var(--t-r-lg);
+  color: var(--t-ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+.pack-cover {
+  position: relative;
+  height: 118px;
+  background: #3a2a2e center / cover no-repeat;
+  display: flex; align-items: flex-end;
+}
+.pack-cover::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(18,8,12,.72));
+}
+.pack-head {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0 16px 12px;
+  align-items: flex-end;
+  color: #fff;
+}
+.pack-emoji { display: none; }
+.pack-name { font-size: 22px; font-weight: 900; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+.pack-count {
+  opacity: 1; font-size: 12px; font-weight: 900;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.pack-sub { color: var(--t-gold-hi); font-weight: 900; }
+.pack-progress { margin: 14px 16px 12px; height: 6px; background: var(--t-paper-2); }
+.pack-progress b { background: linear-gradient(90deg, var(--t-red), var(--t-red-hi)); }
+.pack-levels { padding: 0 14px 16px; gap: 9px; }
+.level-dot {
+  border-radius: 14px;
+  background: var(--t-paper-2);
+  color: var(--t-ink-2);
+  font-weight: 900;
+}
+.level-dot.done { background: linear-gradient(180deg, #43b877, var(--t-green)); color: #fff; box-shadow: 0 3px 0 #1f7444; }
+.level-dot.done .dot-stars { color: #fff2b8; }
+.level-dot.current {
+  background: linear-gradient(180deg, var(--t-red-hi), var(--t-red));
+  color: #fff;
+  box-shadow: 0 3px 0 var(--t-red-lo), 0 0 0 3px rgba(220, 42, 49, 0.25);
+  animation: t-pulse 1.6s ease-in-out infinite;
+}
+@keyframes t-pulse { 50% { box-shadow: 0 3px 0 var(--t-red-lo), 0 0 0 7px rgba(220, 42, 49, 0.18); } }
+.level-dot.locked { opacity: 0.55; }
+
+/* ---------- Dritaret: karta të bardha ---------- */
+.overlay { background: rgba(14, 8, 10, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.overlay-card {
+  background: var(--t-paper);
+  color: var(--t-ink);
+  border: 0;
+  border-radius: 30px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.overlay-card h2 { color: var(--t-red); font-weight: 900; }
+.overlay-card p { color: var(--t-ink-2); opacity: 1; }
+.overlay-card .btn-ghost {
+  color: var(--t-ink);
+  background: var(--t-paper-2);
+  border: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.overlay-card .source-note, .overlay-card .link-btn { color: var(--t-ink-2); opacity: 1; }
+.win-eagle { color: var(--t-red); }
+.win-eagle .ic { width: 52px; height: 52px; }
+.win-stars i { color: #e8dfd2; }
+.win-stars i.lit { color: var(--t-gold); text-shadow: 0 2px 0 var(--t-gold-lo), 0 0 18px rgba(244, 183, 46, 0.6); }
+.win-word-chip { background: #fff3d1; color: #7a4b00; border-color: #f1d48a; }
+#gloss-text.missing { color: var(--t-ink-2); }
+.set-row {
+  background: var(--t-paper-2);
+  color: var(--t-ink);
+  border: 0;
+}
+.set-label { display: inline-flex; align-items: center; gap: 10px; }
+.set-label .ic { color: var(--t-red); width: 20px; height: 20px; }
+.set-label small { color: var(--t-ink-2); }
+.switch { background: #d9d0c4; }
+.chev { color: var(--t-ink-2); }
+.shop-item { background: var(--t-paper-2); color: var(--t-ink); border: 0; }
+.shop-label small { color: var(--t-ink-2); }
+.ad-card { background: var(--t-paper); }
+.ad-tag { color: var(--t-ink-2); border-color: var(--t-paper-edge); }
