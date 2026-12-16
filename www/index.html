@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1a1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Fjalë Shqip — loja e fjalëkryqit me fjalë shqipe. Lidh shkronjat dhe zbulo fjalët!">
+  <title>Fjalë Shqip — Fjalëkryqi Shqiptar</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <!-- Ikonat (vijë 2px, currentColor) — zëvendësojnë emoji-t -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="g-coin" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe9a6"/><stop offset="0.55" stop-color="#f4b72e"/><stop offset="1" stop-color="#c7840a"/></radialGradient>
+    </defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-dasharray="2.9 2.75"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#g-coin)"/><circle cx="12" cy="12" r="7" fill="none" stroke="#a8690a" stroke-width="1.4" opacity=".7"/><path d="M12 7.6l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff6d8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h3c2.2 0 3.4 1.2 4.6 3l1.8 3c1.2 1.8 2.4 3 4.6 3h3"/><path d="M17.5 13l3 3-3 3"/><path d="M3.5 17h3c1.4 0 2.4-.5 3.2-1.3"/><path d="M13.8 8.3c.8-.8 1.8-1.3 3.2-1.3h3.5"/><path d="M17.5 4l3 3-3 3"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 17.5h5.6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.7 10.7c.8.6 1.2 1.5 1.2 2.4v.4h5v-.4c0-.9.4-1.8 1.2-2.4A6 6 0 0 0 12 3z"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4"/></g></symbol>
+    <symbol id="i-burst" viewBox="0 0 24 24"><g fill="currentColor"><path d="M10 3.5l1.6 4.9 4.9 1.6-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6z"/><path d="M18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18.5 3l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5"/><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zM12 9c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></g></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></g></symbol>
+    <symbol id="i-vibrate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3.5" width="9" height="17" rx="2"/><path d="M3.5 9v6M20.5 9v6"/></g></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></g></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4.5 16v3.5h15V16"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 6.5l8 6.5 8-6.5"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- Skena: ilustrimi i vendit pas çdo ekrani -->
+  <div id="scene" class="scene" data-key="home" style="background-image:url('images/scenes/home.webp')" aria-hidden="true"></div>
+
+  <!-- Ekrani i nisjes -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="logo" aria-hidden="true"><div class="logo-tiles"><span>F</span><span>J</span><span>A</span><span>L</span><span>Ë</span></div><div class="logo-ribbon">SHQIP</div></div>
+    <div class="splash-bar"><b></b></div>
+  </div>
+
+  <div id="stars" class="stars" aria-hidden="true"></div>
+
+  <!-- Ekrani kryesor -->
+  <div id="screen-home" class="screen active">
+    <button class="icon-btn home-gear" id="btn-settings-home" aria-label="Cilësimet"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
+    <div class="home-inner">
+      <div class="home-brand">
+        <div class="logo" aria-hidden="true"><div class="logo-tiles"><span>F</span><span>J</span><span>A</span><span>L</span><span>Ë</span></div><div class="logo-ribbon">SHQIP</div></div>
+        <h1 class="title visually-hidden">Fjalë Shqip</h1>
+        <p class="tagline">Lidh shkronjat · Zbulo fjalët shqipe</p>
+      </div>
+      <div class="eagle-badge" aria-hidden="true" hidden>
+        <svg viewBox="0 0 120 120" width="110" height="110">
+          <defs>
+            <radialGradient id="badge-bg" cx="0.5" cy="0.35" r="0.9">
+              <stop offset="0" stop-color="#2b2b30"/>
+              <stop offset="1" stop-color="#101013"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="57" fill="url(#badge-bg)" stroke="#e8b64c" stroke-width="3"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#e8b64c" stroke-width="1" opacity="0.35"/>
+          <!-- shqiponja dykrenare e stilizuar -->
+          <g fill="#c8102e">
+            <path d="M60 30 L57 44 L63 44 Z"/>
+            <path d="M46 33 q-8 -6 -14 -4 q5 1 7 6 q-6 -1 -9 2 q5 0 8 4 L52 48 Z"/>
+            <path d="M74 33 q8 -6 14 -4 q-5 1 -7 6 q6 -1 9 2 q-5 0 -8 4 L68 48 Z"/>
+            <path d="M60 42 L38 50 L18 44 q6 8 16 12 L20 58 q8 5 18 4 L26 72 q9 1 16 -4 l-4 14 q7 -3 11 -9 l2 16 h18 l2 -16 q4 6 11 9 l-4 -14 q7 5 16 4 L82 62 q10 1 18 -4 l-14 -2 q10 -4 16 -12 L82 50 Z"/>
+            <path d="M52 92 l8 6 l8 -6 l-4 10 h-8 Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="home-actions">
+        <button id="btn-play" class="btn btn-primary">LUAJ</button>
+        <div id="home-progress" class="home-progress"></div>
+        <button id="btn-packs" class="btn btn-ghost"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Qytetet</button>
+      </div>
+    </div>
+    <svg class="mountains" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90 L0 55 L45 20 L85 52 L130 8 L185 58 L230 25 L280 60 L330 15 L400 62 L400 90 Z" fill="rgba(0,0,0,0.35)"/>
+      <path d="M0 90 L0 70 L60 40 L110 68 L170 34 L240 72 L300 42 L360 70 L400 52 L400 90 Z" fill="rgba(0,0,0,0.55)"/>
+    </svg>
+  </div>
+
+  <!-- Ekrani i paketave (qyteteve) -->
+  <div id="screen-packs" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-packs-back" aria-label="Kthehu"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h2>Qytetet</h2>
+      <button class="coin-chip shop-open"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg> <span id="coins-packs">0</span><span class="plus"> ＋</span></button>
+    </header>
+    <div id="packs-list" class="packs-list"></div>
+  </div>
+
+  <!-- Ekrani i lojës -->
+  <div id="screen-game" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-game-back" aria-label="Kthehu"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="level-label">
+        <div id="level-city" class="level-city"></div>
+        <div id="level-num" class="level-num"></div>
+      </div>
+      <button class="icon-btn small" id="btn-settings" aria-label="Cilësimet"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
+      <div class="jar-chip" id="jar-chip" title="Kavanozi i yjeve: mblidh 10 yje bonus për +40 monedha"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> <span id="jar-count">0</span>/10</div>
+      <button class="coin-chip shop-open"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg> <span id="coins-game">0</span><span class="plus"> ＋</span></button>
+    </header>
+    <div class="level-progress"><b id="level-progress-fill"></b></div>
+
+    <div id="grid-wrap" class="grid-wrap">
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <div id="tutorial" class="tutorial">👆 Lidh shkronjat në rrotë për të formuar një fjalë</div>
+    <div id="praise" class="praise"></div>
+    <div id="streak-badge" class="streak-badge">🔥 <span id="streak-count">0</span></div>
+
+    <div class="bottom-area">
+      <div id="current-word" class="current-word"></div>
+      <div class="wheel-row">
+        <div class="tool-col">
+          <button class="tool-btn" id="btn-shuffle" title="Përziej shkronjat" aria-label="Përziej shkronjat"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+          <button class="tool-btn" id="btn-bomb" title="Zbulon 3 shkronja (60 monedha)" aria-label="Zbulo 3 shkronja"><svg class="ic" aria-hidden="true"><use href="#i-burst"/></svg><b class="cost">60</b></button>
+        </div>
+        <div id="wheel" class="wheel">
+          <svg id="wheel-lines" class="wheel-lines"></svg>
+          <div id="wheel-center" class="wheel-center">
+            <button id="btn-clear-word" class="wc-btn no" aria-label="Pastro"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <button id="btn-submit-word" class="wc-btn ok" aria-label="Dërgo fjalën"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button>
+          </div>
+        </div>
+        <div class="tool-col">
+          <button class="tool-btn" id="btn-hint" title="Zbulon një shkronjë (25 monedha)" aria-label="Zbulo një shkronjë"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><b class="cost">25</b></button>
+          <button class="tool-btn" id="btn-target" title="Zgjidh vetë qelizën (35 monedha)" aria-label="Zgjidh qelizën"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><b class="cost">35</b></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dritarja e fitores -->
+  <div id="overlay-win" class="overlay">
+    <div class="overlay-card">
+      <div class="win-stars" id="win-stars"><i>★</i><i>★</i><i>★</i></div>
+      <h2>Të lumtë!</h2>
+      <p id="win-text"></p>
+      <div id="win-words" class="win-words"></div>
+      <button id="btn-double" class="btn btn-double">📺 Dyfisho shpërblimin (+20 🪙)</button>
+      <button id="btn-next" class="btn btn-primary">Niveli tjetër</button>
+      <button id="btn-win-menu" class="btn btn-ghost">Qytetet</button>
+    </div>
+  </div>
+
+  <!-- Dritarja e kuptimit të fjalës -->
+  <div id="overlay-gloss" class="overlay">
+    <div class="overlay-card">
+      <h2 id="gloss-word"></h2>
+      <p id="gloss-text"></p>
+      <button id="btn-gloss-close" class="btn btn-primary">Mbylle</button>
+    </div>
+  </div>
+
+  <!-- Dyqani -->
+  <div id="overlay-shop" class="overlay">
+    <div class="overlay-card">
+      <h2>🪙 Dyqani</h2>
+      <button id="btn-watch-ad" class="shop-item">
+        <span class="shop-icon">📺</span>
+        <span class="shop-label">Shiko një reklamë<small>Fito monedha falas</small></span>
+        <span class="shop-price">+30 🪙</span>
+      </button>
+      <button id="btn-remove-ads" class="shop-item">
+        <span class="shop-icon">🚫</span>
+        <span class="shop-label">Hiq reklamat<small>Blerje një herë e përgjithmonë</small></span>
+        <span class="shop-price">2.99&nbsp;€</span>
+      </button>
+      <p id="premium-note" class="source-note" style="display:none">✓ Reklamat janë hequr — faleminderit!</p>
+      <button id="btn-restore-shop" class="link-btn">Rikthe blerjet</button>
+      <button id="btn-shop-close" class="btn btn-ghost">Mbylle</button>
+    </div>
+  </div>
+
+  <!-- Reklama e simuluar (në telefon shfaqet AdMob) -->
+  <div id="overlay-ad" class="overlay ad-overlay">
+    <div class="overlay-card ad-card">
+      <div class="ad-tag">Reklamë</div>
+      <h2 id="ad-title"></h2>
+      <p id="ad-body"></p>
+      <div class="ad-count" id="ad-count"></div>
+      <button id="btn-ad-close" class="btn btn-primary" disabled>…</button>
+    </div>
+  </div>
+
+  <!-- Shpërblimi ditor -->
+  <div id="overlay-daily" class="overlay">
+    <div class="overlay-card">
+      <div class="win-eagle"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></div>
+      <h2>Shpërblimi ditor</h2>
+      <p id="daily-text"></p>
+      <button id="btn-daily-claim" class="btn btn-primary">Merre!</button>
+    </div>
+  </div>
+
+  <!-- Politika e privatësisë (hapet brenda aplikacionit; kurrë nuk e largon lojtarin) -->
+  <div id="overlay-privacy" class="overlay">
+    <div class="overlay-card privacy-card">
+      <iframe id="privacy-frame" title="Politika e privatësisë"></iframe>
+      <button id="btn-privacy-close" class="btn btn-primary">Mbylle</button>
+    </div>
+  </div>
+
+  <!-- Cilësimet -->
+  <div id="overlay-settings" class="overlay">
+    <div class="overlay-card settings-card">
+      <h2>Cilësimet</h2>
+      <label class="set-row">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg> Efektet zanore</span>
+        <input type="checkbox" id="tgl-sound"><i class="switch"></i>
+      </label>
+      <label class="set-row">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg> Muzika</span>
+        <input type="checkbox" id="tgl-music"><i class="switch"></i>
+      </label>
+      <label class="set-row">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-vibrate"/></svg> Dridhjet</span>
+        <input type="checkbox" id="tgl-vibration"><i class="switch"></i>
+      </label>
+      <button class="set-row set-btn" id="btn-restart-level" style="display:none">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg> Rifillo nivelin</span><span class="chev">›</span>
+      </button>
+      <button class="set-row set-btn" id="btn-restore">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg> Rikthe blerjet</span><span class="chev">›</span>
+      </button>
+      <button class="set-row set-btn" id="btn-report-words" style="display:none">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Raporto fjalë të munguara <small id="report-count"></small></span><span class="chev">›</span>
+      </button>
+      <button class="set-row set-btn" id="btn-rate">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Vlerëso aplikacionin</span><span class="chev">›</span>
+      </button>
+      <button class="set-row set-btn" id="btn-privacy">
+        <span class="set-label"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Politika e privatësisë</span><span class="chev">›</span>
+      </button>
+      <p class="source-note" id="version-note"></p>
+      <button id="btn-settings-close" class="btn btn-ghost">Mbylle</button>
+    </div>
+  </div>
+
+  <div id="win-banner" class="win-banner" aria-hidden="true">NIVELI U KRYE!</div>
+  <div id="toast" class="toast"></div>
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/native.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/levels-gen.js"></script>
+  <script src="js/wordlist-sq.js"></script>
+  <script src="js/crossword.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

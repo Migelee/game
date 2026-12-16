@@ -1,0 +1,19 @@
+{
+  "appId": "com.migelebishka.fjaleshqip",
+  "appName": "Fjalë Shqip",
+  "webDir": "www",
+  "backgroundColor": "#8f1119",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#8f1119"
+  },
+  "android": {
+    "backgroundColor": "#8f1119"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}
